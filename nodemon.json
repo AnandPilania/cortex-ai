@@ -1,0 +1,33 @@
+{
+    "watch": [
+        "bin",
+        "config",
+        "controllers",
+        "middleware",
+        "models",
+        "routes",
+        "services",
+        "utils",
+        "index.js",
+        ".env",
+        "nodemon.json"
+    ],
+    "ext": "js,json,ts,jsx,tsx,env",
+    "ignore": [
+        "node_modules",
+        "dist",
+        "build",
+        "logs",
+        ".db",
+        ".git",
+        "ui"
+    ],
+    "exec": "node index.js",
+    "env": {
+        "NODE_ENV": "development"
+    },
+    "restartable": "rs",
+    "colours": true,
+    "verbose": false,
+    "delay": 1000
+}

@@ -1,0 +1,514 @@
+[
+  {
+    "id": "mongodb",
+    "name": "mongodb",
+    "author": "mongodb",
+    "description": "mongodb",
+    "category": "",
+    "icon": "🗄️",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y mongodb-mcp-server@latest --readOnly",
+    "envFields": [
+      {
+        "key": "MDB_MCP_CONNECTION_STRING",
+        "label": "Connection String",
+        "placeholder": "<connection-string>",
+        "required": true
+      }
+    ],
+    "tags": ["database", "sqlite", "sql", "official"],
+    "popular": true
+  },
+  {
+    "id": "filesystem",
+    "name": "Filesystem",
+    "author": "Anthropic",
+    "description": "Read, write, and manage files and directories on the local filesystem.",
+    "category": "Files & System",
+    "icon": "📁",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-filesystem {path}",
+    "configFields": [
+      {
+        "key": "path",
+        "label": "Root path",
+        "placeholder": "/tmp",
+        "required": true
+      }
+    ],
+    "envFields": [],
+    "tags": ["files", "filesystem", "local", "official"],
+    "popular": true
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "author": "Anthropic",
+    "description": "Read git repository history, commits, diffs, branches, and more.",
+    "category": "Files & System",
+    "icon": "🌿",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": "mcp-server-git --repository {path}",
+    "configFields": [
+      {
+        "key": "path",
+        "label": "Repository path",
+        "placeholder": "/home/user/myrepo",
+        "required": true
+      }
+    ],
+    "envFields": [],
+    "tags": ["git", "version-control", "official"],
+    "popular": true
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite",
+    "author": "Anthropic",
+    "description": "Interact with SQLite databases — query, inspect schema, and run analysis.",
+    "category": "Databases",
+    "icon": "🗄️",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": "mcp-server-sqlite --db-path {db_path}",
+    "configFields": [
+      {
+        "key": "db_path",
+        "label": "Database file path",
+        "placeholder": "/data/mydb.sqlite",
+        "required": true
+      }
+    ],
+    "envFields": [],
+    "tags": ["database", "sqlite", "sql", "official"],
+    "popular": false
+  },
+  {
+    "id": "brave-search",
+    "name": "Brave Search",
+    "author": "Anthropic",
+    "description": "Web and local search using the Brave Search API. Requires a free API key.",
+    "category": "Web & Search",
+    "icon": "🦁",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-brave-search",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "BRAVE_API_KEY",
+        "label": "Brave API Key",
+        "placeholder": "BSA...",
+        "required": true,
+        "link": "https://api.search.brave.com/register"
+      }
+    ],
+    "tags": ["search", "web", "brave", "official"],
+    "popular": true
+  },
+  {
+    "id": "fetch",
+    "name": "Fetch",
+    "author": "Anthropic",
+    "description": "Fetch and extract content from web pages and URLs as clean text or markdown.",
+    "category": "Web & Search",
+    "icon": "🌐",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": "mcp-server-fetch",
+    "configFields": [],
+    "envFields": [],
+    "tags": ["web", "scraping", "fetch", "official"],
+    "popular": true
+  },
+  {
+    "id": "puppeteer",
+    "name": "Puppeteer",
+    "author": "Anthropic",
+    "description": "Control a real browser — navigate, screenshot, click, fill forms, and scrape JS-rendered pages.",
+    "category": "Web & Search",
+    "icon": "🎭",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-puppeteer",
+    "configFields": [],
+    "envFields": [],
+    "tags": ["browser", "puppeteer", "scraping", "official"],
+    "popular": true
+  },
+  {
+    "id": "exa",
+    "name": "Exa Search",
+    "author": "Exa",
+    "description": "Neural search engine for the web — semantically finds relevant pages, papers, and content.",
+    "category": "Web & Search",
+    "icon": "🔍",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "exa-mcp-server",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "EXA_API_KEY",
+        "label": "Exa API Key",
+        "placeholder": "exa-...",
+        "required": true,
+        "link": "https://dashboard.exa.ai/api-keys"
+      }
+    ],
+    "tags": ["search", "semantic", "web", "exa"],
+    "popular": true
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "author": "Anthropic",
+    "description": "Search repos, read files, manage issues and PRs, create gists, and more via GitHub API.",
+    "category": "Developer Tools",
+    "icon": "🐙",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-github",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "label": "GitHub PAT",
+        "placeholder": "ghp_...",
+        "required": true,
+        "link": "https://github.com/settings/tokens"
+      }
+    ],
+    "tags": ["github", "git", "code", "official"],
+    "popular": true
+  },
+  {
+    "id": "gitlab",
+    "name": "GitLab",
+    "author": "Anthropic",
+    "description": "Interact with GitLab — repos, issues, merge requests, CI/CD, and more.",
+    "category": "Developer Tools",
+    "icon": "🦊",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-gitlab",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "GITLAB_PERSONAL_ACCESS_TOKEN",
+        "label": "GitLab PAT",
+        "placeholder": "glpat-...",
+        "required": true
+      },
+      {
+        "key": "GITLAB_API_URL",
+        "label": "GitLab URL (optional)",
+        "placeholder": "https://gitlab.com",
+        "required": false
+      }
+    ],
+    "tags": ["gitlab", "git", "code", "official"],
+    "popular": false
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "author": "Sentry",
+    "description": "Query Sentry errors, issues, and stack traces directly from your AI chat.",
+    "category": "Developer Tools",
+    "icon": "🚨",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": "mcp-server-sentry --auth-token {token}",
+    "configFields": [
+      {
+        "key": "token",
+        "label": "Sentry Auth Token",
+        "placeholder": "sntrys_...",
+        "required": true
+      }
+    ],
+    "envFields": [],
+    "tags": ["sentry", "errors", "monitoring", "devops"],
+    "popular": false
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "author": "Linear",
+    "description": "Query and manage Linear issues, projects, cycles, and teams.",
+    "category": "Developer Tools",
+    "icon": "📐",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @linear/mcp-server",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "LINEAR_API_KEY",
+        "label": "Linear API Key",
+        "placeholder": "lin_api_...",
+        "required": true,
+        "link": "https://linear.app/settings/api"
+      }
+    ],
+    "tags": ["linear", "issues", "project-management"],
+    "popular": true
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "author": "Anthropic",
+    "description": "Read channels, send messages, search threads, and manage Slack workspaces.",
+    "category": "Productivity",
+    "icon": "💬",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-slack",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "SLACK_BOT_TOKEN",
+        "label": "Slack Bot Token",
+        "placeholder": "xoxb-...",
+        "required": true,
+        "link": "https://api.slack.com/apps"
+      },
+      {
+        "key": "SLACK_TEAM_ID",
+        "label": "Slack Team ID",
+        "placeholder": "T0...",
+        "required": true
+      }
+    ],
+    "tags": ["slack", "messaging", "communication", "official"],
+    "popular": true
+  },
+  {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "author": "Anthropic",
+    "description": "Search and read Google Docs, Sheets, and Drive files.",
+    "category": "Productivity",
+    "icon": "📂",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-gdrive",
+    "configFields": [],
+    "envFields": [],
+    "tags": ["google", "drive", "docs", "official"],
+    "popular": true
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "author": "Community",
+    "description": "Read and write Notion pages, databases, blocks, and search your workspace.",
+    "category": "Productivity",
+    "icon": "📝",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @suekou/mcp-notion-server",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "NOTION_API_TOKEN",
+        "label": "Notion Integration Token",
+        "placeholder": "secret_...",
+        "required": true,
+        "link": "https://www.notion.so/my-integrations"
+      }
+    ],
+    "tags": ["notion", "notes", "docs", "productivity"],
+    "popular": true
+  },
+  {
+    "id": "google-maps",
+    "name": "Google Maps",
+    "author": "Anthropic",
+    "description": "Geocoding, directions, place details, and distance matrix via Google Maps API.",
+    "category": "Productivity",
+    "icon": "🗺️",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-google-maps",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "GOOGLE_MAPS_API_KEY",
+        "label": "Google Maps API Key",
+        "placeholder": "AIza...",
+        "required": true
+      }
+    ],
+    "tags": ["maps", "location", "google", "official"],
+    "popular": false
+  },
+  {
+    "id": "calendar",
+    "name": "Google Calendar",
+    "author": "Community",
+    "description": "Read, create, and manage Google Calendar events and schedules.",
+    "category": "Productivity",
+    "icon": "📅",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @takumi0706/google-calendar-mcp",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "GOOGLE_CLIENT_ID",
+        "label": "Google Client ID",
+        "placeholder": "...apps.googleusercontent.com",
+        "required": true
+      },
+      {
+        "key": "GOOGLE_CLIENT_SECRET",
+        "label": "Google Client Secret",
+        "placeholder": "GOCSPX-...",
+        "required": true
+      }
+    ],
+    "tags": ["calendar", "google", "scheduling"],
+    "popular": false
+  },
+  {
+    "id": "memory",
+    "name": "Memory",
+    "author": "Anthropic",
+    "description": "Persistent knowledge graph for the AI to store and recall facts across conversations.",
+    "category": "AI & Memory",
+    "icon": "🧠",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-memory",
+    "configFields": [],
+    "envFields": [],
+    "tags": ["memory", "knowledge", "graph", "official"],
+    "popular": true
+  },
+  {
+    "id": "sequential-thinking",
+    "name": "Sequential Thinking",
+    "author": "Anthropic",
+    "description": "Dynamic step-by-step reasoning tool — helps the AI think through complex problems methodically.",
+    "category": "AI & Memory",
+    "icon": "🧩",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-sequential-thinking",
+    "configFields": [],
+    "envFields": [],
+    "tags": ["reasoning", "thinking", "official"],
+    "popular": true
+  },
+  {
+    "id": "aws-kb",
+    "name": "AWS Knowledge Base",
+    "author": "Anthropic",
+    "description": "Query Amazon Bedrock Knowledge Bases — retrieval-augmented generation on AWS.",
+    "category": "Cloud",
+    "icon": "☁️",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-aws-kb-retrieval",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "AWS_ACCESS_KEY_ID",
+        "label": "AWS Access Key ID",
+        "placeholder": "AKIA...",
+        "required": true
+      },
+      {
+        "key": "AWS_SECRET_ACCESS_KEY",
+        "label": "AWS Secret Access Key",
+        "placeholder": "...",
+        "required": true
+      },
+      {
+        "key": "AWS_REGION",
+        "label": "AWS Region",
+        "placeholder": "us-east-1",
+        "required": true
+      }
+    ],
+    "tags": ["aws", "bedrock", "cloud", "official"],
+    "popular": false
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "author": "Cloudflare",
+    "description": "Manage Cloudflare Workers, KV, D1, and R2 resources from your AI assistant.",
+    "category": "Cloud",
+    "icon": "🌤️",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "mcp-server-cloudflare",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "CLOUDFLARE_API_TOKEN",
+        "label": "Cloudflare API Token",
+        "placeholder": "...",
+        "required": true
+      }
+    ],
+    "tags": ["cloudflare", "cloud", "workers", "serverless"],
+    "popular": false
+  },
+  {
+    "id": "postgres",
+    "name": "PostgreSQL",
+    "author": "Anthropic",
+    "description": "Read-only access to a PostgreSQL database — query tables and inspect schema.",
+    "category": "Databases",
+    "icon": "🐘",
+    "transport": "stdio",
+    "command": "npx",
+    "args": "-y @modelcontextprotocol/server-postgres {connection_string}",
+    "configFields": [
+      {
+        "key": "connection_string",
+        "label": "Connection String",
+        "placeholder": "postgresql://user:pass@localhost/db",
+        "required": true
+      }
+    ],
+    "envFields": [],
+    "tags": ["postgres", "database", "sql", "official"],
+    "popular": true
+  },
+  {
+    "id": "qdrant",
+    "name": "Qdrant",
+    "author": "Qdrant",
+    "description": "Semantic search over Qdrant vector database collections.",
+    "category": "Databases",
+    "icon": "🎯",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": "mcp-server-qdrant",
+    "configFields": [],
+    "envFields": [
+      {
+        "key": "QDRANT_URL",
+        "label": "Qdrant URL",
+        "placeholder": "http://localhost:6333",
+        "required": true
+      },
+      {
+        "key": "QDRANT_API_KEY",
+        "label": "Qdrant API Key (optional)",
+        "placeholder": "...",
+        "required": false
+      }
+    ],
+    "tags": ["qdrant", "vector", "semantic", "database"],
+    "popular": false
+  }
+]
