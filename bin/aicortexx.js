@@ -250,12 +250,12 @@ async function main() {
 
     if (cmd === '--help' || cmd === '-h') {
         console.log('  Usage:');
-        console.log(`    ${bold('npx cortex-ai')}            Start Cortex (setup wizard on first run)`);
-        console.log(`    ${bold('npx cortex-ai setup')}       Re-run the setup wizard`);
-        console.log(`    ${bold('npx cortex-ai build')}       Rebuild the frontend`);
-        console.log(`    ${bold('npx cortex-ai --port 3000')} Start on a custom port`);
-        console.log(`    ${bold('npx cortex-ai --version')}   Show version`);
-        console.log(`    ${bold('npx cortex-ai --env .env.prod')} Use a custom env file`);
+        console.log(`    ${bold('npx aicortexx')}            Start Cortex (setup wizard on first run)`);
+        console.log(`    ${bold('npx aicortexx setup')}       Re-run the setup wizard`);
+        console.log(`    ${bold('npx aicortexx build')}       Rebuild the frontend`);
+        console.log(`    ${bold('npx aicortexx --port 3000')} Start on a custom port`);
+        console.log(`    ${bold('npx aicortexx --version')}   Show version`);
+        console.log(`    ${bold('npx aicortexx --env .env.prod')} Use a custom env file`);
         console.log('');
         process.exit(0);
     }

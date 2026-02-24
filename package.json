@@ -1,12 +1,11 @@
 {
-    "name": "cortex-ai",
-    "version": "0.0.1",
+    "name": "aicortexx",
+    "version": "0.0.2",
     "type": "module",
     "description": "Cortex — multi-tenant AI orchestration platform with MCP, RAG, database queries and more",
     "main": "index.js",
     "bin": {
-        "cortex": "./bin/cortex.js",
-        "cortex-ai": "./bin/cortex.js"
+        "aicortexx": "./bin/aicortexx.js"
     },
     "files": [
         "bin/",
@@ -25,8 +24,8 @@
         "README.md"
     ],
     "scripts": {
-        "cli": "cross-env NODE_ENV=production node bin/cortex.js",
-        "cli:dev": "node bin/cortex.js",
+        "cli": "cross-env NODE_ENV=production node bin/aicortexx.js",
+        "cli:dev": "node bin/aicortexx.js",
         "start": "cross-env NODE_ENV=production node index.js",
         "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
         "dev:server": "nodemon",
@@ -45,7 +44,8 @@
         "openai",
         "azure",
         "assistant",
-        "orchestration"
+        "orchestration",
+        "cortex-ai"
     ],
     "engines": {
         "node": ">=18.0.0",

@@ -70,7 +70,7 @@ if (isProd && fs.existsSync(DIST)) {
         if (req.path.startsWith('/api')) return next();
         res.status(503).send(
             `<h1>Frontend not built</h1>` +
-            `<p>Run <code>npm run build</code> first, or use <code>npx cortex-ai</code> which builds automatically.</p>`
+            `<p>Run <code>npm run build</code> first, or use <code>npx aicortexx</code> which builds automatically.</p>`
         );
     });
     logger.warn('[cortex] No dist/ folder found. Run "npm run build" to build the frontend.');

@@ -7,7 +7,7 @@
 The fastest way to get Cortex running — no clone needed:
 
 ```bash
-npx cortex-ai
+npx aicortexx
 ```
 
 This will:
@@ -18,11 +18,11 @@ This will:
 ## Options
 
 ```bash
-npx cortex-ai                   # Start (setup wizard on first run)
-npx cortex-ai setup             # Re-run the setup wizard
-npx cortex-ai build             # Rebuild frontend only
-npx cortex-ai --port 3000       # Run on a custom port
-npx cortex-ai --version         # Show version
+npx aicortexx                   # Start (setup wizard on first run)
+npx aicortexx setup             # Re-run the setup wizard
+npx aicortexx build             # Rebuild frontend only
+npx aicortexx --port 3000       # Run on a custom port
+npx aicortexx --version         # Show version
 ```
 
 ## Manual Setup (for development)
