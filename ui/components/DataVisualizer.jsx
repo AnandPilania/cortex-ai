@@ -178,8 +178,8 @@ function Axes({ rows, labelCol, yMax, yTicks = 5 }) {
 
     return (
         <g transform={`translate(${PAD.left},${PAD.top})`}>
-            {ticks.map((t) => (
-                <g key={t}>
+            {ticks.map((t, i) => (
+                <g key={t || i}>
                     <line
                         x1={0}
                         y1={yScale(t)}
@@ -292,7 +292,7 @@ function LineChart({ rows, labelCol, valueCols, area = false }) {
                         pathD + ` L${pts[pts.length - 1][0].toFixed(1)},${IH} L${pts[0][0].toFixed(1)},${IH} Z`;
 
                     return (
-                        <g key={col}>
+                        <g key={col || ci}>
                             {area && <path d={areaD} fill={color} fillOpacity={0.12} stroke="none" />}
                             <path
                                 d={pathD}
@@ -380,7 +380,7 @@ function PieChart({ rows, labelCol, valueCols }) {
 
                     return (
                         <g
-                            key={sl.i}
+                            key={sl.i || i}
                             onMouseEnter={() => setHovered(sl.i)}
                             onMouseLeave={() => setHovered(null)}
                             style={{ cursor: 'pointer', transition: 'opacity 0.15s' }}
@@ -475,9 +475,9 @@ function TableView({ headers, rows }) {
             <table className="w-full text-xs">
                 <thead>
                     <tr className="border-border bg-secondary/50 border-b">
-                        {headers.map((h) => (
+                        {headers.map((h, i) => (
                             <th
-                                key={h}
+                                key={h || i}
                                 className="text-muted-foreground hover:text-foreground cursor-pointer px-3 py-2 text-left font-semibold whitespace-nowrap transition-colors select-none"
                                 onClick={() => toggleSort(h)}
                             >
@@ -495,9 +495,9 @@ function TableView({ headers, rows }) {
                             key={i}
                             className={cn('border-border/50 border-b', i % 2 === 0 ? 'bg-card/30' : 'bg-secondary/20')}
                         >
-                            {headers.map((h) => (
+                            {headers.map((h, _i) => (
                                 <td
-                                    key={h}
+                                    key={h || _i}
                                     className={cn(
                                         'text-foreground px-3 py-1.5 whitespace-nowrap',
                                         numericCols.has(h) && 'text-right font-mono tabular-nums',
@@ -511,9 +511,9 @@ function TableView({ headers, rows }) {
                 </tbody>
                 <tfoot>
                     <tr className="border-border bg-secondary/40 border-t">
-                        {headers.map((h) => (
+                        {headers.map((h, i) => (
                             <td
-                                key={h}
+                                key={h || i}
                                 className={cn(
                                     'text-muted-foreground px-3 py-1.5 text-[10px] font-semibold',
                                     numericCols.has(h) && 'text-right font-mono tabular-nums',
@@ -536,7 +536,7 @@ function Legend({ valueCols }) {
     return (
         <div className="mb-2 flex flex-wrap gap-3">
             {valueCols.map((col, i) => (
-                <span key={col} className="text-muted-foreground flex items-center gap-1.5 text-[10px]">
+                <span key={col || i} className="text-muted-foreground flex items-center gap-1.5 text-[10px]">
                     <span
                         className="inline-block h-2.5 w-2.5 rounded-sm"
                         style={{ backgroundColor: PALETTE[i % PALETTE.length] }}
@@ -580,9 +580,9 @@ export default function DataVisualizer({ content }) {
                 </div>
                 <div className="flex items-center gap-1.5">
                     <div className="border-border bg-secondary/60 flex gap-px rounded-lg border p-0.5">
-                        {CHART_TYPES.map((ct) => (
+                        {CHART_TYPES.map((ct, i) => (
                             <button
-                                key={ct.id}
+                                key={ct.id || i}
                                 onClick={() => setChartType(ct.id)}
                                 title={ct.label}
                                 className={cn(

@@ -37,7 +37,17 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('combined', { stream: { write: msg => logger.info(msg.trim()) } }));
 
-const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100, standardHeaders: true, legacyHeaders: false });
+app.set('trust proxy', 1);
+const limiter = rateLimit({
+    windowMs: 1 * 60 * 1000,
+    max: 100,
+    message: {
+        status: 429,
+        error: "You're sending messages too fast. Please wait a moment."
+    },
+    standardHeaders: true,
+    legacyHeaders: false
+});
 app.use('/api', limiter);
 
 app.use('/api/auth', authRoutes);

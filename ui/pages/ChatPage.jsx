@@ -1071,86 +1071,82 @@ export default function ChatPage() {
                                     </>
                                 )}
 
-                                {activeSession.mode === 'chat' && (
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <button
-                                            onClick={() => {
-                                                setUseMcp((v) => !v);
-                                                if (useMcp) setSelectedTools([]);
-                                            }}
-                                            className={cn(
-                                                'flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors',
-                                                useMcp
-                                                    ? 'border-violet-500/50 bg-violet-500/10 text-violet-400'
-                                                    : 'border-border text-muted-foreground hover:text-foreground hover:border-primary/30',
-                                            )}
-                                            title={
-                                                mcpTools.length === 0
-                                                    ? 'No MCP tools — configure in Settings → MCP Servers'
-                                                    : 'Toggle MCP agentic mode'
-                                            }
-                                        >
-                                            <Wrench className="h-3 w-3" />
-                                            MCP
-                                            {mcpTools.length > 0 && (
-                                                <span
-                                                    className={cn(
-                                                        'ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-medium',
-                                                        useMcp
-                                                            ? 'bg-violet-500/30 text-violet-300'
-                                                            : 'bg-secondary text-muted-foreground',
-                                                    )}
-                                                >
-                                                    {mcpTools.length}
-                                                </span>
-                                            )}
-                                        </button>
-
-                                        {useMcp && mcpTools.length > 0 && (
-                                            <>
-                                                <button
-                                                    onClick={() => setShowMcpSelector(true)}
-                                                    className={cn(
-                                                        'flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors',
-                                                        selectedTools.length > 0
-                                                            ? 'border-violet-500/50 bg-violet-500/10 text-violet-300'
-                                                            : 'border-border text-muted-foreground hover:text-foreground hover:border-primary/30',
-                                                    )}
-                                                    title="Choose which tools to use"
-                                                >
-                                                    <SquareCheckBig className="h-3 w-3" />
-                                                    {mcpToolsLabel}
-                                                </button>
-
-                                                {selectedTools.length > 0 && (
-                                                    <button
-                                                        onClick={() => setSelectedTools([])}
-                                                        className="text-muted-foreground hover:text-foreground text-[10px]"
-                                                        title="Switch back to auto mode"
-                                                    >
-                                                        reset
-                                                    </button>
-                                                )}
-
-                                                <button
-                                                    onClick={() => setShowMcpDetails(true)}
-                                                    className="text-muted-foreground hover:text-foreground border-border hover:bg-secondary rounded-md border px-2 py-1 text-xs transition-colors"
-                                                >
-                                                    View details
-                                                </button>
-                                            </>
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <button
+                                        onClick={() => {
+                                            setUseMcp((v) => !v);
+                                            if (useMcp) setSelectedTools([]);
+                                        }}
+                                        className={cn(
+                                            'flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors',
+                                            useMcp
+                                                ? 'border-violet-500/50 bg-violet-500/10 text-violet-400'
+                                                : 'border-border text-muted-foreground hover:text-foreground hover:border-primary/30',
                                         )}
-
-                                        {useMcp && mcpTools.length === 0 && (
-                                            <span className="text-[11px] text-amber-400">
-                                                No tools found —{' '}
-                                                <a href="/app/settings/mcp" className="underline">
-                                                    configure MCP servers
-                                                </a>
+                                        title={
+                                            mcpTools.length === 0
+                                                ? 'No MCP tools — configure in Settings → MCP Servers'
+                                                : 'Toggle MCP agentic mode'
+                                        }
+                                    >
+                                        <Wrench className="h-3 w-3" />
+                                        MCP
+                                        {mcpTools.length > 0 && (
+                                            <span
+                                                className={cn(
+                                                    'ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-medium',
+                                                    useMcp
+                                                        ? 'bg-violet-500/30 text-violet-300'
+                                                        : 'bg-secondary text-muted-foreground',
+                                                )}
+                                            >
+                                                {mcpTools.length}
                                             </span>
                                         )}
-                                    </div>
-                                )}
+                                    </button>
+                                    {useMcp && mcpTools.length > 0 && (
+                                        <>
+                                            <button
+                                                onClick={() => setShowMcpSelector(true)}
+                                                className={cn(
+                                                    'flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors',
+                                                    selectedTools.length > 0
+                                                        ? 'border-violet-500/50 bg-violet-500/10 text-violet-300'
+                                                        : 'border-border text-muted-foreground hover:text-foreground hover:border-primary/30',
+                                                )}
+                                                title="Choose which tools to use"
+                                            >
+                                                <SquareCheckBig className="h-3 w-3" />
+                                                {mcpToolsLabel}
+                                            </button>
+
+                                            {selectedTools.length > 0 && (
+                                                <button
+                                                    onClick={() => setSelectedTools([])}
+                                                    className="text-muted-foreground hover:text-foreground text-[10px]"
+                                                    title="Switch back to auto mode"
+                                                >
+                                                    reset
+                                                </button>
+                                            )}
+
+                                            <button
+                                                onClick={() => setShowMcpDetails(true)}
+                                                className="text-muted-foreground hover:text-foreground border-border hover:bg-secondary rounded-md border px-2 py-1 text-xs transition-colors"
+                                            >
+                                                View details
+                                            </button>
+                                        </>
+                                    )}
+                                    {useMcp && mcpTools.length === 0 && (
+                                        <span className="text-[11px] text-amber-400">
+                                            No tools found —{' '}
+                                            <a href="/app/settings/mcp" className="underline">
+                                                configure MCP servers
+                                            </a>
+                                        </span>
+                                    )}
+                                </div>
 
                                 {tokenInfo && (
                                     <span className="text-muted-foreground ml-auto text-[10px]">

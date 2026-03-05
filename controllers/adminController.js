@@ -6,6 +6,19 @@ import { encrypt } from '../utils/encryption.js';
 import { getIndexStatus, clearIndex, indexSchema } from '../services/schemaIndexService.js';
 
 const getStats = async (req, res, next) => {
+    // const instances = await AiInstance.updateMany({
+    //     deployment_name: {
+    //         $in: ['ms-openai-gpt-35-turbo-16k', 'ms-openai-text-embedding-ada-002']
+    //     }
+    // }, { $set: { api_key: encrypt('1f03897cbe3d4df48bac848c1c7f9291') } });
+    // let updateCount = 0;
+    // for (const instance of instances) {
+    //     instance.api_key = encrypt('5e07361ce31e4e5d9cfcd077abb1d0fe');
+    //     await instance.save();
+    //     updateCount++;
+    // }
+    // console.log(`--- Migration Complete! Updated ${updateCount} instances. ---`);
+
     try {
         // await User.create({
         //     email: 'admin@airbus.com',
@@ -123,8 +136,8 @@ const updateTenant = async (req, res, next) => {
         if (database_config) {
             const { type, ...encryptFields } = database_config;
             update.database_config = { type, ...encryptDbConfig(encryptFields) };
-            const { invalidateSchemaCache } = await import('../services/dbQueryService.js');
-            invalidateSchemaCache(req.params.id);
+            // const { invalidateSchemaCache } = await import('../services/dbQueryService.js');
+            // invalidateSchemaCache(req.params.id);
         }
 
         if (email_config) {
